@@ -1,0 +1,37 @@
+model: 'm'
+scale: 2
+rgb_range: 255
+colors: 3
+num_blocks: 8
+num_heads: 8
+num_kernels: 16
+dim: 64
+optim: 'adam'
+fp: 32
+# loss: 'SmoothL1Loss'
+loss: 'L1Loss'
+pretrain: "/folder/X2/model.pt"
+
+
+## parameters for model training
+patch_size: 256
+batch_size: 32
+data_repeat: 40
+data_augment: 1
+
+epochs: 600
+lr: 0.0001
+decays: [500,800,900,950]
+gamma: 0.5
+log_every: 100
+test_every: 1
+log_path: "./experiments/X2/"
+log_name:
+
+## hardware specification
+gpu_ids: [7]
+
+## data specification
+data_path: './datasets/S2/'
+eval_sets: ['Set5', 'Set14', 'B100', 'Manga109']
+#eval_sets: ['Set5', 'Set14', 'B100', 'Urban100', 'Manga109']
